@@ -12,7 +12,7 @@ REST_ENDPOINT_COMMUNE = "/getCommune"
 REST_ENDPOINT_PRECINCT = "/getPrecinct"
 
 FEED_URL = 'https://qgisfeed.envirosolutions.pl/'
-INDUSTRIES_URL = 'https://qgisfeed.enviro-dev.pl/industries/'
+INDUSTRIES_URL = 'https://qgisfeed.envirosolutions.pl/api/v1/industries/'
 INDUSTRIES_TIMEOUT_MS = 3000
 
 # Klucze QgsSettings wspólne dla wszystkich wtyczek EnviroSolutions w profilu QGIS
