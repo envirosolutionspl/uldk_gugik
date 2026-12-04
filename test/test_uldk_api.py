@@ -1,23 +1,38 @@
-import base
 import unittest
 from unittest.mock import Mock, patch
 from uldk_api import (
-    getBuildingById, getParcelById, getRegionById,
-    getCommuneById, getCountyById, getVoivodeshipById,
+    getBuildingById,
+    getParcelById,
+    getRegionById,
+    getCommuneById,
+    getCountyById,
+    getVoivodeshipById,
     DEFAULT_SRID,
-    REQ_BUILDING_BY_ID, RES_BUILDING_BY_ID,
-    REQ_PARCEL_BY_ID, RES_PARCEL_BY_ID,
-    REQ_REGION_BY_ID, RES_REGION_BY_ID,
-    REQ_COMMUNE_BY_ID, RES_COMMUNE_BY_ID,
-    REQ_COUNTY_BY_ID, RES_COUNTY_BY_ID,
-    REQ_VOIVODESHIP_BY_ID, RES_VOIVODESHIP_BY_ID,
+    REQ_BUILDING_BY_ID,
+    RES_BUILDING_BY_ID,
+    REQ_PARCEL_BY_ID,
+    RES_PARCEL_BY_ID,
+    REQ_REGION_BY_ID,
+    RES_REGION_BY_ID,
+    REQ_COMMUNE_BY_ID,
+    RES_COMMUNE_BY_ID,
+    REQ_COUNTY_BY_ID,
+    RES_COUNTY_BY_ID,
+    REQ_VOIVODESHIP_BY_ID,
+    RES_VOIVODESHIP_BY_ID,
 )
-from data.dane import ID_BUDYNKI, ID_DZIALKI, ID_OBREBY, ID_GMINY, ID_POWIATY, ID_WOJEWODZTWA
+from data.dane import (
+    ID_BUDYNKI,
+    ID_DZIALKI,
+    ID_OBREBY,
+    ID_GMINY,
+    ID_POWIATY,
+    ID_WOJEWODZTWA,
+)
 
 
 class TestUldkApi(unittest.TestCase):
-
-    @patch('uldk_api.Request')
+    @patch("uldk_api.Request")
     def test_getBuildingById(self, mock_cls):
         for case in ID_BUDYNKI:
             with self.subTest(id=case["id"]):
@@ -35,7 +50,7 @@ class TestUldkApi(unittest.TestCase):
                     case["object_type"],
                 )
 
-    @patch('uldk_api.Request')
+    @patch("uldk_api.Request")
     def test_getParcelById(self, mock_cls):
         for case in ID_DZIALKI:
             with self.subTest(id=case["id"]):
@@ -53,7 +68,7 @@ class TestUldkApi(unittest.TestCase):
                     case["object_type"],
                 )
 
-    @patch('uldk_api.Request')
+    @patch("uldk_api.Request")
     def test_getRegionById(self, mock_cls):
         for case in ID_OBREBY:
             with self.subTest(id=case["id"]):
@@ -71,7 +86,7 @@ class TestUldkApi(unittest.TestCase):
                     case["object_type"],
                 )
 
-    @patch('uldk_api.Request')
+    @patch("uldk_api.Request")
     def test_getCommuneById(self, mock_cls):
         for case in ID_GMINY:
             with self.subTest(id=case["id"]):
@@ -89,7 +104,7 @@ class TestUldkApi(unittest.TestCase):
                     case["object_type"],
                 )
 
-    @patch('uldk_api.Request')
+    @patch("uldk_api.Request")
     def test_getCountyById(self, mock_cls):
         for case in ID_POWIATY:
             with self.subTest(id=case["id"]):
@@ -107,7 +122,7 @@ class TestUldkApi(unittest.TestCase):
                     case["object_type"],
                 )
 
-    @patch('uldk_api.Request')
+    @patch("uldk_api.Request")
     def test_getVoivodeshipById(self, mock_cls):
         for case in ID_WOJEWODZTWA:
             with self.subTest(id=case["id"]):

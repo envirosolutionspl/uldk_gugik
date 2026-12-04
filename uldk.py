@@ -6,7 +6,7 @@ from .constants import (
     REST_ENDPOINT_VOIVODESHIP,
     REST_ENDPOINT_COUNTY,
     REST_ENDPOINT_COMMUNE,
-    REST_ENDPOINT_PRECINCT
+    REST_ENDPOINT_PRECINCT,
 )
 from .utils import MessageUtils
 
@@ -32,7 +32,7 @@ class RegionFetch:
                 return unit_dict
             data = json.loads(raw)
             for item in data:
-                unit_dict[item['teryt']] = item['name']
+                unit_dict[item["teryt"]] = item["name"]
         except Exception as e:
             MessageUtils.pushLogWarning(
                 f"Wyjątek przy pobieraniu {url}: {str(e)}"
@@ -58,7 +58,8 @@ class RegionFetch:
         return self.fetch_unit_dict(f"{REST_ENDPOINT_PRECINCT}/{teryt}")
 
     # Aliasy dla dialogu (constants.ADMINISTRATIVE_UNITS_OBJECTS
-    # wywołuje getPowiatByTeryt, getGminaByTeryt, getObrebByTeryt przez getattr)
+    # wywołuje getPowiatByTeryt, getGminaByTeryt,
+    # getObrebByTeryt przez getattr)
     getPowiatByTeryt = get_powiat_by_teryt
     getGminaByTeryt = get_gmina_by_teryt
     getObrebByTeryt = get_obreb_by_teryt
