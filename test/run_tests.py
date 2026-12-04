@@ -1,8 +1,6 @@
 import sys
 import unittest
 
-import base
-
 
 def _run_tests(test_suite, package_name):
     count = test_suite.countTestCases()

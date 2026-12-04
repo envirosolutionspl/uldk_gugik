@@ -2,13 +2,18 @@ import warnings
 import ssl
 
 from qgis.core import QgsNetworkAccessManager
-from qgis.PyQt.QtNetwork import QNetworkRequest, QNetworkReply, QSslConfiguration, QSslSocket
+from qgis.PyQt.QtNetwork import (
+    QNetworkRequest,
+    QNetworkReply,
+    QSslConfiguration,
+    QSslSocket,
+)
 from qgis.PyQt.QtCore import QUrl, QEventLoop
 
 from .constants import ENCODING_SYSTEM
 
 # Qt5/Qt6 compat
-if not hasattr(QEventLoop, 'exec'):
+if not hasattr(QEventLoop, "exec"):
     QEventLoop.exec = QEventLoop.exec_
 
 
@@ -20,7 +25,7 @@ class CustomHttpAdapter:
         ssl_conf = request.sslConfiguration()
         if ssl_conf.isNull():
             ssl_conf = QSslConfiguration.defaultConfiguration()
-        if hasattr(QSslSocket, 'PeerVerifyMode'):
+        if hasattr(QSslSocket, "PeerVerifyMode"):
             verify_mode = QSslSocket.PeerVerifyMode.VerifyNone  # Qt6
         else:
             verify_mode = QSslSocket.PeerVerifyMode.VerifyNone  # Qt5
@@ -46,7 +51,6 @@ class LegacySession:
 
 
 class NetworkManager:
-
     def __init__(self):
         self.session = LegacySession()
 
@@ -60,7 +64,7 @@ class NetworkManager:
         try:
             # Sprawdzenie błędu sieciowego (Qt5/Qt6)
             error_val = reply.error()
-            if hasattr(QNetworkReply, 'NetworkError'):
+            if hasattr(QNetworkReply, "NetworkError"):
                 no_err = QNetworkReply.NetworkError.NoError
             else:
                 no_err = QNetworkReply.NetworkError.NoError
@@ -69,7 +73,7 @@ class NetworkManager:
                 return None
 
             # Sprawdzenie kodu HTTP
-            if hasattr(QNetworkRequest, 'Attribute'):
+            if hasattr(QNetworkRequest, "Attribute"):
                 status_attr = QNetworkRequest.Attribute.HttpStatusCodeAttribute
             else:
                 status_attr = QNetworkRequest.Attribute.HttpStatusCodeAttribute
@@ -80,7 +84,7 @@ class NetworkManager:
 
             # Odczyt danych (Qt5/Qt6)
             read_data = reply.readAll()
-            if hasattr(read_data, 'data'):
+            if hasattr(read_data, "data"):
                 return read_data.data().decode(ENCODING_SYSTEM)
             return bytes(read_data).decode(ENCODING_SYSTEM)
         finally:
