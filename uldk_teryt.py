@@ -1,5 +1,4 @@
 from urllib.parse import urlencode
-from qgis.core import QgsVectorLayer, QgsGeometry, QgsFeature, QgsProject
 from qgis.PyQt.QtNetwork import QNetworkReply
 from qgis.PyQt.QtCore import QEventLoop
 
@@ -7,7 +6,7 @@ from .https_adapter import LegacySession
 from .constants import ULDK_BASE_URL, ULDK_RESULT_TERYT
 
 # Qt5/Qt6 compat: QEventLoop.exec_ -> exec
-if not hasattr(QEventLoop, 'exec'):
+if not hasattr(QEventLoop, "exec"):
     QEventLoop.exec = QEventLoop.exec_
 
 
@@ -16,12 +15,12 @@ def getRequestTeryt(xy, request):
         nonlocal result
         try:
             error_val = reply.error()
-            if hasattr(QNetworkReply, 'NetworkError'):
+            if hasattr(QNetworkReply, "NetworkError"):
                 no_err = QNetworkReply.NetworkError.NoError  # Qt6
-                is_no_error = (error_val == no_err)
+                is_no_error = error_val == no_err
             else:
                 no_err = QNetworkReply.NetworkError.NoError  # Qt5
-                is_no_error = (int(error_val) == int(no_err))
+                is_no_error = int(error_val) == int(no_err)
 
             if not is_no_error:
                 result = None
@@ -29,27 +28,27 @@ def getRequestTeryt(xy, request):
 
             # Odczyt danych (Qt5/Qt6)
             read_data = reply.readAll()
-            if hasattr(read_data, 'data'):
-                data = read_data.data().decode('utf-8')
+            if hasattr(read_data, "data"):
+                data = read_data.data().decode("utf-8")
             else:
-                data = bytes(read_data).decode('utf-8')
+                data = bytes(read_data).decode("utf-8")
 
             if not data or len(data) == 0:
                 result = None
                 return
 
-            if data[0] != '0':
+            if data[0] != "0":
                 result = None
                 return
 
-            lines = data.split('\n')
+            lines = data.split("\n")
             if len(lines) < 2:
                 result = None
                 return
 
             second_line = lines[1]
             if ";" in second_line:
-                result = second_line.split(';')[1]
+                result = second_line.split(";")[1]
             else:
                 result = second_line
 
@@ -60,7 +59,7 @@ def getRequestTeryt(xy, request):
                 loop.quit()
             reply.deleteLater()
 
-    PARAMS = {'request': request, 'xy': xy, 'result': ULDK_RESULT_TERYT}
+    PARAMS = {"request": request, "xy": xy, "result": ULDK_RESULT_TERYT}
     url = ULDK_BASE_URL + "?" + urlencode(PARAMS)
 
     result = None
