@@ -1,23 +1,38 @@
-import base
 import unittest
 from unittest.mock import Mock, patch
 from uldk_xy import (
-    getBuildingByXY, getParcelByXY, getRegionByXY,
-    getCommuneByXY, getCountyByXY, getVoivodeshipByXY,
+    getBuildingByXY,
+    getParcelByXY,
+    getRegionByXY,
+    getCommuneByXY,
+    getCountyByXY,
+    getVoivodeshipByXY,
     DEFAULT_SRID,
-    REQ_BUILDING_BY_XY, RES_BUILDING_BY_XY,
-    REQ_PARCEL_BY_XY, RES_PARCEL_BY_XY,
-    REQ_REGION_BY_XY, RES_REGION_BY_XY,
-    REQ_COMMUNE_BY_XY, RES_COMMUNE_BY_XY,
-    REQ_COUNTY_BY_XY, RES_COUNTY_BY_XY,
-    REQ_VOIVODESHIP_BY_XY, RES_VOIVODESHIP_BY_XY,
+    REQ_BUILDING_BY_XY,
+    RES_BUILDING_BY_XY,
+    REQ_PARCEL_BY_XY,
+    RES_PARCEL_BY_XY,
+    REQ_REGION_BY_XY,
+    RES_REGION_BY_XY,
+    REQ_COMMUNE_BY_XY,
+    RES_COMMUNE_BY_XY,
+    REQ_COUNTY_BY_XY,
+    RES_COUNTY_BY_XY,
+    REQ_VOIVODESHIP_BY_XY,
+    RES_VOIVODESHIP_BY_XY,
 )
-from data.dane import XY_BUDYNKI, XY_DZIALKI, XY_OBREBY, XY_GMINY, XY_POWIATY, XY_WOJEWODZTWA
+from data.dane import (
+    XY_BUDYNKI,
+    XY_DZIALKI,
+    XY_OBREBY,
+    XY_GMINY,
+    XY_POWIATY,
+    XY_WOJEWODZTWA,
+)
 
 
 class TestUldkXY(unittest.TestCase):
-
-    @patch('uldk_xy.Request')
+    @patch("uldk_xy.Request")
     def test_getBuildingByXY(self, mock_cls):
         for case in XY_BUDYNKI:
             with self.subTest(xy=case["xy"]):
@@ -35,7 +50,7 @@ class TestUldkXY(unittest.TestCase):
                     case["object_type"],
                 )
 
-    @patch('uldk_xy.Request')
+    @patch("uldk_xy.Request")
     def test_getParcelByXY(self, mock_cls):
         for case in XY_DZIALKI:
             with self.subTest(xy=case["xy"]):
@@ -53,7 +68,7 @@ class TestUldkXY(unittest.TestCase):
                     case["object_type"],
                 )
 
-    @patch('uldk_xy.Request')
+    @patch("uldk_xy.Request")
     def test_getRegionByXY(self, mock_cls):
         for case in XY_OBREBY:
             with self.subTest(xy=case["xy"]):
@@ -71,7 +86,7 @@ class TestUldkXY(unittest.TestCase):
                     case["object_type"],
                 )
 
-    @patch('uldk_xy.Request')
+    @patch("uldk_xy.Request")
     def test_getCommuneByXY(self, mock_cls):
         for case in XY_GMINY:
             with self.subTest(xy=case["xy"]):
@@ -89,7 +104,7 @@ class TestUldkXY(unittest.TestCase):
                     case["object_type"],
                 )
 
-    @patch('uldk_xy.Request')
+    @patch("uldk_xy.Request")
     def test_getCountyByXY(self, mock_cls):
         for case in XY_POWIATY:
             with self.subTest(xy=case["xy"]):
@@ -107,7 +122,7 @@ class TestUldkXY(unittest.TestCase):
                     case["object_type"],
                 )
 
-    @patch('uldk_xy.Request')
+    @patch("uldk_xy.Request")
     def test_getVoivodeshipByXY(self, mock_cls):
         for case in XY_WOJEWODZTWA:
             with self.subTest(xy=case["xy"]):
